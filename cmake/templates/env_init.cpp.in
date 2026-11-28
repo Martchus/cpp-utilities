@@ -10,6 +10,21 @@ struct EnvVar {
     int overwrite = 0;
 };
 
+#ifdef _WIN32
+int setenv_windows(const char *name, const char *value, int overwrite)
+{
+    if (!overwrite) {
+        auto envsize = std::size_t();
+        auto err = getenv_s(&envsize, nullptr, 0, name);
+        if (err || envsize > 0) {
+            return err ? -1 : 0;
+        }
+    }
+    return _putenv_s(name, value) == 0 ? 0 : -1;
+}
+#define setenv setenv_windows
+#endif
+
 // List of environment variables to set
 extern const auto envVars = [] {
     static constexpr auto vars = std::array{
