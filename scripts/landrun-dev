@@ -368,6 +368,7 @@ if [[ -d $wineprefix ]]; then
     export WINEPREFIX=$wineprefix-landrun-dev
     tmpdir=/tmp/.wine-$UID
     mkdir -p "$WINEPREFIX" "$tmpdir"
+    chmod 700 "$tmpdir"
     args+=(--rwx "$WINEPREFIX" --rwx "$tmpdir")
 fi
 
