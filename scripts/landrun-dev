@@ -124,6 +124,7 @@ args=(
     --rw "$GOMODCACHE"
 
     # Rust development
+    --rwx /opt/rust # to use AUR package mingw-w64-rust
     --rwx "$PROJECTS"/rust
     --rwx "${RUSTUP_HOME:-$HOME/.rustup}"
     --rwx "${CARGO_HOME:-$HOME/.cargo}"
