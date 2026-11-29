@@ -503,12 +503,15 @@ Note that:
   installation to the path, e.g., `$Env:PATH = "$Env:MSYS2_ROOT\ucrt64\bin"` or
   `$Env:PATH = "$Env:MSYS2_ROOT\mingw64\bin"` (or e.g. `set PATH=%MSYS2_ROOT%\ucrt64\bin` or
   `set PATH=%MSYS2_ROOT%\mingw64\bin` for `cmd.exe`).
+* You can also install Git using MSYS2. I recommend installing the mingw-w64 version via
+  `pacman -S $prefix-git $prefix-git-gui`.
 * You can also easily install Qt Creator via MSYS2 using `pacman -S $prefix-qt-creator`. In Qt
   Creator, you can import the build configured via presets on the command line as an existing build. This also
   works for the MSVC build mentioned below. This way, not much tinkering in the Qt Creator settings is
   required. I had to set the debugger path to use GDB, though.
-* You must *not* use the presets containing `mingw-w64` in their name, as those are only intended for
-  cross-compilation on Arch Linux.
+* You can also install install some KDE applications, e.g. `pacman -S $prefix-kate`.
+* You must *not* use the presets starting with `arch-`, even though their name contains `mingw-w64`. Those presets
+  are only intended for cross-compilation on Arch Linux.
 * To run integration tests of Syncthing Tray, you need to have `syncthing.exe` in the `PATH` or set
   the `SYNCTHING_PATH` environment variable accordingly.
 
