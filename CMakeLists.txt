@@ -251,7 +251,10 @@ if (USE_PCRE2)
     list(APPEND META_PUBLIC_COMPILE_DEFINITIONS ${META_PROJECT_VARNAME}_USE_PCRE2)
     list(APPEND TEST_SRC_FILES tests/regextests.cpp)
     if (USE_PCRE2_STATIC)
-        set_property(SOURCE misc/regex.cpp APPEND PROPERTY COMPILE_DEFINITIONS PCRE2_STATIC)
+        set_property(
+            SOURCE misc/regex.cpp
+            APPEND
+            PROPERTY COMPILE_DEFINITIONS PCRE2_STATIC)
     endif ()
 else ()
     list(APPEND EXCLUDED_FILES misc/regex.h misc/regex.cpp tests/regextests.cpp)
