@@ -80,8 +80,13 @@ args=(
     --ro /etc/ld.so.cache
 
     # Audio
+    --ro /etc/asound.conf
     --ro /etc/alsa
     --ro /etc/pipewire
+    --rw /dev/snd
+    --unix "$RUNTIME_DIR"/pipewire-0
+    --unix "$RUNTIME_DIR"/pulse/native
+    --env PULSE_SERVER
 
     # Misc
     --ro /etc/magic
