@@ -345,13 +345,17 @@ args=(
     --unrestricted-scoped
 )
 
+# Ensure certain paths exist and are only readable by us
+required_paths=()
+protected_paths=()
+
 # Allow access to /tmp for applications that hardcode this path; otherwise use custom sub directory for temporary files
 if [[ $LANDRUN_DEV_ALLOW_TMP ]]; then
     args+=(--rwx /tmp)
 else
     export TMPDIR=${TMPDIR:-/tmp}/landrun-dev
     export TEMPDIR=$TMPDIR
-    mkdir -p "$TMPDIR"
+    required_paths+=("$TMPDIR")
     args+=(--env TMPDIR --env TEMPDIR --rwx "$TMPDIR")
 fi
 
@@ -368,8 +372,8 @@ wineprefix=${WINEPREFIX:-$HOME/.wine}
 if [[ -d $wineprefix ]]; then
     export WINEPREFIX=$wineprefix-landrun-dev
     tmpdir=/tmp/.wine-$UID
-    mkdir -p "$WINEPREFIX" "$tmpdir"
-    chmod 700 "$tmpdir"
+    required_paths+=("$WINEPREFIX" "$tmpdir")
+    protected_paths+=("$tmpdir")
     args+=(--rwx "$WINEPREFIX" --rwx "$tmpdir")
 fi
 
@@ -380,7 +384,7 @@ opencode_paths=(
     "$HOME"/.local/state/opencode   # Active service state, PID, locks
     "$HOME"/.cache/opencode         # Cache & internal binaries
 )
-mkdir -p "${opencode_paths[@]}"
+required_paths+=("${opencode_paths[@]}")
 for path in "${opencode_paths[@]}"; do
     args+=(--rwx "$path")
 done
@@ -406,6 +410,10 @@ if [[ -S ${RUNTIME_DIR}/bus ]]; then
         --env DBUS_SESSION_BUS_ADDRESS
     )
 fi
+
+# Create and protect certain paths
+[[ $required_paths ]] && mkdir -p "${required_paths[@]}"
+[[ $protected_paths ]] && chmod 700 "${protected_paths[@]}"
 
 # Separate executable and args for executable with "--"  unless arguments for
 # landrun are passed
