@@ -115,6 +115,7 @@ args=(
     --rwx "$SOURCES"
     --rwx "$BUILD_DIR"
     --rw "$CCACHE_DIR"
+    --rwx "$HOME"/.cache/extdeps  # Needed by MuseScore
     --ro "$QT_GIT_REPOS_DIR"
 
     # Go development
