@@ -179,6 +179,7 @@ args=(
     --env LANGUAGE
     --env WINEPREFIX
     --env CURRENT_LANDRUN_BIN
+    --env LD_LIBRARY_PATH
 
     # Graphical environment
     --env DISPLAY
