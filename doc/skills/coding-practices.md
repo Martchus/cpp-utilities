@@ -50,6 +50,10 @@ Follow these coding practices when writing code for my projects:
   documentation of existing functions/classes/….
   * Add at least a short `\brief`.
   * Document exceptions via `\throws`.
+  * Keep header files small and avoid repetition by adding documentation only to
+    definitions (and NOT to declarations). You should also add long
+    documentation comments for classes preferably in the implementing source
+    file referencing the class via `\class`.
   * For internal, small and self-explanatory functions: You may omit
     documentation for those. Wrap them inside `/// \cond` and `/// \endcond` to
     exclude them from the generated documentation completely.
