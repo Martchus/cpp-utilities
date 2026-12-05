@@ -106,6 +106,7 @@
       "binaryDir": "$env{BUILD_DIR}/${sourceDirName}/devel",
       "cacheVariables": {
         "ENABLE_DEVEL_DEFAULTS": {"type": "BOOL", "value": "ON"},
+        "RUST_BASED_TOOLS": {"type": "BOOL", "value": "ON"},
         "USE_LIBARCHIVE": {"type": "BOOL", "value": "ON"},
         "USE_PCRE2": {"type": "BOOL", "value": "ON"},
         "CONFIGURATION_NAME": {"type": "STRING", "value": "devel"},
