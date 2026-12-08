@@ -28,7 +28,7 @@ namespace CppUtilities {
  * \brief The CopyHelper class helps to copy bytes from one stream to another.
  * \tparam Specifies the chunk/buffer size.
  */
-template <std::size_t bufferSize> class CPP_UTILITIES_EXPORT CopyHelper {
+template <std::size_t bufferSize> class CopyHelper {
 public:
     CopyHelper();
     void copy(std::istream &input, std::ostream &output, std::uint64_t count);
