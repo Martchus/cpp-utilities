@@ -421,6 +421,16 @@ fi
 [[ $required_paths ]] && mkdir -p "${required_paths[@]}"
 [[ $protected_paths ]] && chmod 700 "${protected_paths[@]}"
 
+# Add further development paths
+IFS=:
+extra_ro_paths=(${LANDRUN_DEV_EXTRA_RO_PATHS[@]})
+extra_rw_paths=(${LANDRUN_DEV_EXTRA_RW_PATHS[@]})
+extra_rwx_paths=(${LANDRUN_DEV_EXTRA_RWX_PATHS[@]})
+IFS=' '
+for path in "${extra_ro_paths[@]}"; do args+=(--ro "$path"); done
+for path in "${extra_rw_paths[@]}"; do args+=(--rw "$path"); done
+for path in "${extra_rwx_paths[@]}"; do args+=(--rwx "$path"); done
+
 # Separate executable and args for executable with "--"  unless arguments for
 # landrun are passed
 [[ $1 =~ ^- ]] || args+=(--)
