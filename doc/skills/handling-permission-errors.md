@@ -21,3 +21,8 @@ When you encounter a permission error, you must follow these rules strictly:
 This applies to all kinds of permission errors like local filesystem paths
 (being inaccessible due to sandboxing) or web pages and APIs (requiring
 authentication).
+
+## Signed commits
+If Git is configured to sign commits, use e.g. `git -c commit.gpgsign=false` if
+`~/.gnupg` is inaccessible. Tell the user that commits need to be signed
+manually before pushing.
