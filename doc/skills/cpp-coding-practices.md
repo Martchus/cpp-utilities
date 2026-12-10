@@ -1,7 +1,7 @@
 ---
-name: coding-practices
+name: cpp-coding-practices
 description: |
-  Coding practices for my projects.
+  Coding practices for my C++ projects.
 triggers:
   - c++utilities
   - qtutilities
