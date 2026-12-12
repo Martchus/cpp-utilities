@@ -502,7 +502,7 @@ void ArgumentParserTests::testCallbacks()
     try {
         parser.parseArgs(4, argv, ParseArgumentBehavior::CheckConstraints | ParseArgumentBehavior::InvokeCallbacks);
     } catch (int i) {
-        CPPUNIT_ASSERT_EQUAL(i, 42);
+        CPPUNIT_ASSERT_EQUAL(42, i);
     }
 
     // test whether callback is not invoked when argument with callback is not specified

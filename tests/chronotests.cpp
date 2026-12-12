@@ -101,9 +101,9 @@ CPPUNIT_TEST_SUITE_REGISTRATION(ChronoTests);
 void ChronoTests::testDateTime()
 {
     // test year(), month(), ...
-    CPPUNIT_ASSERT_EQUAL(DateTime::daysInMonth(2000, 2), 29);
-    CPPUNIT_ASSERT_EQUAL(DateTime::daysInMonth(2001, 2), 28);
-    CPPUNIT_ASSERT_EQUAL(DateTime::daysInMonth(2100, 2), 28);
+    CPPUNIT_ASSERT_EQUAL(29, DateTime::daysInMonth(2000, 2));
+    CPPUNIT_ASSERT_EQUAL(28, DateTime::daysInMonth(2001, 2));
+    CPPUNIT_ASSERT_EQUAL(28, DateTime::daysInMonth(2100, 2));
     const auto test1 = DateTime::fromDateAndTime(2012, 2, 29, 15, 34, 20, 33.0);
     CPPUNIT_ASSERT_EQUAL(2012, test1.year());
     CPPUNIT_ASSERT_EQUAL(2, test1.month());

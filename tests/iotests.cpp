@@ -146,8 +146,8 @@ void IoTests::testBinaryReader()
     CPPUNIT_ASSERT_EQUAL(0x0102030405060708u, reader.readUInt64LE());
     CPPUNIT_ASSERT_EQUAL(0x0102030405060708u, reader.readUInt64BE());
     testFile.seekg(0);
-    CPPUNIT_ASSERT_EQUAL(reader.readInt16LE(), static_cast<std::int16_t>(0x0102));
-    CPPUNIT_ASSERT_EQUAL(reader.readInt16BE(), static_cast<std::int16_t>(0x0102));
+    CPPUNIT_ASSERT_EQUAL(static_cast<std::int16_t>(0x0102), reader.readInt16LE());
+    CPPUNIT_ASSERT_EQUAL(static_cast<std::int16_t>(0x0102), reader.readInt16BE());
     CPPUNIT_ASSERT_EQUAL(0x010203, reader.readInt24LE());
     CPPUNIT_ASSERT_EQUAL(0x010203, reader.readInt24BE());
     CPPUNIT_ASSERT_EQUAL(0x01020304, reader.readInt32LE());
@@ -161,11 +161,11 @@ void IoTests::testBinaryReader()
     CPPUNIT_ASSERT_EQUAL(1.125f, reader.readFloat32LE());
     CPPUNIT_ASSERT_EQUAL(1.625, reader.readFloat64LE());
     CPPUNIT_ASSERT_EQUAL(1.125f, reader.readFloat32BE());
-    CPPUNIT_ASSERT_EQUAL(reader.readFloat64BE(), 1.625);
+    CPPUNIT_ASSERT_EQUAL(1.625, reader.readFloat64BE());
     CPPUNIT_ASSERT_EQUAL(false, reader.readBool());
     CPPUNIT_ASSERT_EQUAL(true, reader.readBool());
     CPPUNIT_ASSERT_EQUAL("abc"s, reader.readString(3));
-    CPPUNIT_ASSERT_EQUAL(reader.readLengthPrefixedString(), "ABC"s);
+    CPPUNIT_ASSERT_EQUAL("ABC"s, reader.readLengthPrefixedString());
     CPPUNIT_ASSERT_EQUAL("01234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901"
                          "23456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123"
                          "45678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345"
@@ -701,9 +701,9 @@ void IoTests::testNativeFileStream()
 #else
     CPPUNIT_ASSERT(fileStream.fileDescriptor() != -1);
 #endif
-    CPPUNIT_ASSERT_EQUAL(static_cast<char>(fileStream.get()), 'f');
+    CPPUNIT_ASSERT_EQUAL('f', static_cast<char>(fileStream.get()));
     fileStream.seekg(0, ios_base::end);
-    CPPUNIT_ASSERT_EQUAL(fileStream.tellg(), static_cast<NativeFileStream::pos_type>(47));
+    CPPUNIT_ASSERT_EQUAL(static_cast<NativeFileStream::pos_type>(47), fileStream.tellg());
     fileStream.close();
     CPPUNIT_ASSERT(!fileStream.is_open());
     try {
@@ -728,9 +728,9 @@ void IoTests::testNativeFileStream()
     CPPUNIT_ASSERT(readWriteFileDescriptor);
     fileStream.open(readWriteFileDescriptor, ios_base::in | ios_base::out | ios_base::binary);
     CPPUNIT_ASSERT(fileStream.is_open());
-    CPPUNIT_ASSERT_EQUAL(static_cast<char>(fileStream.get()), 'f');
+    CPPUNIT_ASSERT_EQUAL('f', static_cast<char>(fileStream.get()));
     fileStream.seekg(0, ios_base::end);
-    CPPUNIT_ASSERT_EQUAL(fileStream.tellg(), static_cast<NativeFileStream::pos_type>(47));
+    CPPUNIT_ASSERT_EQUAL(static_cast<NativeFileStream::pos_type>(47), fileStream.tellg());
     fileStream.flush();
     fileStream.close();
     CPPUNIT_ASSERT(!fileStream.is_open());
