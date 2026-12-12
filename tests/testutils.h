@@ -374,6 +374,54 @@ constexpr std::size_t operator""_st(unsigned long long size)
 }
 
 /*!
+ * \brief Literal for uint8 to ease asserting uint8 with CPPUNIT_ASSERT_EQUAL.
+ */
+constexpr std::uint8_t operator""_uint8(unsigned long long size)
+{
+    return static_cast<std::uint8_t>(size);
+}
+
+/*!
+ * \brief Literal for int8 to ease asserting int8 with CPPUNIT_ASSERT_EQUAL.
+ */
+constexpr std::int8_t operator""_int8(unsigned long long size)
+{
+    return static_cast<std::int8_t>(size);
+}
+
+/*!
+ * \brief Literal for uint16 to ease asserting uint16 with CPPUNIT_ASSERT_EQUAL.
+ */
+constexpr std::uint16_t operator""_uint16(unsigned long long size)
+{
+    return static_cast<std::uint16_t>(size);
+}
+
+/*!
+ * \brief Literal for int16 to ease asserting int16 with CPPUNIT_ASSERT_EQUAL.
+ */
+constexpr std::int16_t operator""_int16(unsigned long long size)
+{
+    return static_cast<std::int16_t>(size);
+}
+
+/*!
+ * \brief Literal for uint32 to ease asserting uint32 with CPPUNIT_ASSERT_EQUAL.
+ */
+constexpr std::uint32_t operator""_uint32(unsigned long long size)
+{
+    return static_cast<std::uint32_t>(size);
+}
+
+/*!
+ * \brief Literal for int32 to ease asserting int32 with CPPUNIT_ASSERT_EQUAL.
+ */
+constexpr std::int32_t operator""_int32(unsigned long long size)
+{
+    return static_cast<std::int32_t>(size);
+}
+
+/*!
  * \brief Literal for uint64 to ease asserting uint64 with CPPUNIT_ASSERT_EQUAL.
  * \remarks Just using "ul"-suffix does not compile under 32-bit architecture!
  */
