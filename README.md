@@ -120,6 +120,7 @@ These build instructions apply to `c++utilities` and my other projects that use 
     * Boost.Process for the `execApp()` test helper under Windows (optional, use `USE_BOOST_PROCESS=OFF` to disable).
     * libarchive (optional, for archiving utilities only, use `USE_LIBARCHIVE=ON` to enable).
     * PCRE2 (optional, for regular expression utilities only, use `USE_PCRE2=ON` to enable).
+    * Corrosion/Rust for additional tools (optional, see section about Rust-based tools below).
 * My other projects have further dependencies, such as Qt. Check out the README of these
   projects for further details.
 
@@ -182,6 +183,22 @@ instructions for building on Windows.
 * The [PKGBUILDs](https://github.com/Martchus/PKGBUILDs) repository contains build scripts for GNU/Linux,
   Android, Windows, and macOS X in the form of Arch Linux packages using `ninja`. These scripts can be used as an
   example also when building under/for other platforms.
+
+#### Rust-based tools
+This repository and further repositories like `qtutilities` contain Rust-based tools for certain build
+features and development workflows.
+
+Pass `-DRUST_BASED_TOOLS=ON` to build them as part of the CMake project. This requires Corrosion 0.6 and
+CMake 3.22 and will download locked Rust dependencies as part of the CMake build. Tests will *not* be
+executed via CTest as this is
+[not supported by Corrosion](https://github.com/corrosion-rs/corrosion/issues/13).
+
+Due to these limitations, you might prefer building these tools directly via Cargo. Check out the
+[`c++utilities-git` PKGBUILD](https://github.com/Martchus/PKGBUILDs/blob/master/c++utilities/git/PKGBUILD)
+and
+[`qtutilities-git` PKGBUILD](https://github.com/Martchus/PKGBUILDs/blob/master/qtutilities/git/PKGBUILD)
+for an example following the
+[Arch Linux Rust package guidelines](https://manual.archlinux.page/package-guidelines/rust).
 
 #### Windows-specific notes
 * To create application icons, the tool `ffmpeg`/`avconv` is required.
