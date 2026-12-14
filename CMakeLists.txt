@@ -89,7 +89,8 @@ set(CMAKE_MODULE_FILES
     cmake/modules/ShellCompletion.cmake
     cmake/modules/DevelUtilities.cmake
     cmake/modules/3rdParty.cmake
-    cmake/modules/3rdPartyFunctions.cmake)
+    cmake/modules/3rdPartyFunctions.cmake
+    cmake/modules/Tooling.cmake)
 set(CMAKE_TEMPLATE_FILES
     cmake/templates/bash-completion.sh.in
     cmake/templates/Config.cmake.in
