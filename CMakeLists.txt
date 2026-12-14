@@ -309,6 +309,14 @@ endif ()
 # apply basic configuration
 include(BasicConfig)
 
+# add tools
+option(RUST_BASED_TOOLS "enables building of Rust-based tools; needs CMake 3.22.0, Corrosion 0.6 and Cargo/Rust" OFF)
+if (RUST_BASED_TOOLS)
+    add_subdirectory(substool)
+else ()
+    message(STATUS "Skipping substool, as RUST_BASED_TOOLS=${RUST_BASED_TOOLS}")
+endif ()
+
 # set the package name of c++utilities itself as it is used in the config module template
 set(CPP_UTILITIES_PACKAGE "${NAMESPACE_PREFIX}${META_PROJECT_NAME}${META_CONFIG_SUFFIX}")
 
