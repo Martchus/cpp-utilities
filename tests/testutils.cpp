@@ -541,7 +541,7 @@ static int execAppInternal(const char *appPath, const char *const *args, std::st
                     const auto count = read(readCoutPipe, buffer, sizeof(buffer));
                     if (count > 0) {
                         output.append(buffer, static_cast<size_t>(count));
-                    } else if (count == 0) {  // EOF
+                    } else if (count == 0) { // EOF
                         close(readCoutPipe);
                         fileDescriptorSet[0].fd = -1;
                     }
@@ -553,7 +553,7 @@ static int execAppInternal(const char *appPath, const char *const *args, std::st
                     const auto count = read(readCerrPipe, buffer, sizeof(buffer));
                     if (count > 0) {
                         errors.append(buffer, static_cast<size_t>(count));
-                    } else if (count == 0) {  // EOF
+                    } else if (count == 0) { // EOF
                         close(readCerrPipe);
                         fileDescriptorSet[1].fd = -1;
                     }
