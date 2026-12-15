@@ -389,6 +389,7 @@ opencode_paths=(
     "$HOME"/.local/share/opencode   # Data & DB
     "$HOME"/.local/state/opencode   # Active service state, PID, locks
     "$HOME"/.cache/opencode         # Cache & internal binaries
+    "$HOME"/.opencode               # Plan mode (~/.opencode/plan) and possibly other features
 )
 required_paths+=("${opencode_paths[@]}")
 for path in "${opencode_paths[@]}"; do
