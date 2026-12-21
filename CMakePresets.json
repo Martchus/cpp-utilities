@@ -452,6 +452,7 @@
         "Boost_USE_STATIC_RUNTIME": {"type": "BOOL", "value": "ON"},
         "GLIB2_USE_PKG_CONFIG": {"type": "BOOL", "value": "ON"},
         "WAYLAND_USE_PKG_CONFIG": {"type": "BOOL", "value": "ON"},
+        "HARFBUZZ_DEPENDENCIES": {"type": "STRING", "value": "$<LINK_GROUP:RESCAN,$env{CROSS_INSTALL_PREFIX}/lib/libharfbuzz.a;$env{CROSS_INSTALL_PREFIX}/lib/libfreetype.a;$env{CROSS_INSTALL_PREFIX}/lib/libbz2.a>"},
         "OPENGL_glu_LIBRARY": {"type": "PATH", "value": "$env{CROSS_INSTALL_PREFIX}/lib/libGLU.a"},
         "USE_BUNDLED_RTMIDI": {"type": "BOOL", "value": "ON"}
       }
