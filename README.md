@@ -238,6 +238,18 @@ up-to-date later on.
 For a debug build, use `-DCMAKE_BUILD_TYPE=Debug`. To tweak various settings (e.g., warnings) for development,
 use `-DENABLE_DEVEL_DEFAULTS=ON`.
 
+##### Spped up link times
+Build shared libraries via `-DBUILD_SHARED_LIBS=ON`. This is already the default when building for GNU/Linux
+with `-DENABLE_DEVEL_DEFAULTS=ON`.
+
+You may also consider using Mold. When building with debug info enabled, it also makes sense to build with
+`-gsplit-dwarf` so the linker does not need to copy DWARF debug data. This can be configured like this:
+```
+cmake --preset debug-qt6 -DCMAKE_LINKER_TYPE=MOLD -DCMAKE_CXX_FLAGS_DEBUG="-g -gsplit-dwarf" -DCMAKE_C_FLAGS_DEBUG="-g -gsplit-dwarf"
+```
+
+When using static libraries, also avoid enabling LTO for development builds.
+
 #### Using Visual Studio Code
 The following sections document useful extensions. Most of them require the "VS Code Marketplace," which might
 not be available in all distributions of Visual Studio Code (e.g., when using the Arch Linux `code` package, one
@@ -297,11 +309,12 @@ preset (and all presets inheriting from it) use `ccache`, which therefore needs 
 
 Here is a simple example to build with the `devel-qt6` preset:
 ```
-export BUILD_DIR=$HOME/builds                    # set build directory via environment variable
-cmake --preset devel-qt6                         # configure build
-cmake --build --preset devel-qt6 -- -v           # conduct build
-cmake --build --preset devel-qt6 --target check  # run tests
-cmake --build --preset devel-qt6 --target tidy   # apply formatting
+export BUILD_DIR=$HOME/builds                     # set build directory via environment variable
+cmake --preset devel-qt6                          # configure build - example 1
+cmake --preset debug-qt6 -DCMAKE_LINKER_TYPE=MOLD # configure build - example 2
+cmake --build --preset devel-qt6 -- -v            # conduct build
+cmake --build --preset devel-qt6 --target check   # run tests
+cmake --build --preset devel-qt6 --target tidy    # apply formatting
 ```
 
 Note that these presets are supposed to cover all of my projects (so some of them aren't really making a
