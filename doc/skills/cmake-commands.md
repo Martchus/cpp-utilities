@@ -17,6 +17,7 @@ triggers:
   - tageditor
   - auto-makepkg
   - pianobooster
+  - pianobooster-ng
 ---
 
 # C++ CMake build instructions

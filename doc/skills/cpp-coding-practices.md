@@ -13,6 +13,7 @@ triggers:
   - tageditor
   - auto-makepkg
   - pianobooster
+  - pianobooster-ng
 ---
 
 # C++ coding practices
