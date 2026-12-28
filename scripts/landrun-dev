@@ -96,6 +96,11 @@ args=(
     --ro /etc/gitconfig
     --ro "$HOME"/.gitconfig
 
+    # pacman (read-only)
+    --ro /etc/pacman.conf
+    --ro /etc/pacman.d/mirrorlist
+    --ro /var/lib/pacman
+
      # Devices and special filesystems
     --rw /dev/null
     --rw /dev/zero
@@ -417,6 +422,14 @@ if [[ -S ${RUNTIME_DIR}/bus ]]; then
         --env DBUS_SESSION_BUS_ADDRESS
     )
 fi
+
+# Arch repo (read-only lookup, e.g. for package names)
+[[ $PARENT_REPO_DIR ]] && args+=(
+    --ro "$PARENT_REPO_DIR"
+    --env PARENT_REPO_DIR
+    --env PATH_REPO_OWNSTUFF
+    --env PATH_REPO_OFFICIAL
+)
 
 # Create and protect certain paths
 [[ $required_paths ]] && mkdir -p "${required_paths[@]}"
