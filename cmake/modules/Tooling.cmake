@@ -8,12 +8,7 @@ set(TOOLING_MODULE_LOADED YES)
 
 function (find_host_tool NAME)
     set(OPTIONAL_ARGS REQUIRED)
-    set(ONE_VALUE_ARGS
-        OUTPUT_VARIABLE
-        DEPENDS_VARIABLE
-        FOUND_VARIABLE
-        CACHE_VARIABLE
-        LIBEXEC_DIR)
+    set(ONE_VALUE_ARGS OUTPUT_VARIABLE DEPENDS_VARIABLE FOUND_VARIABLE CACHE_VARIABLE LIBEXEC_DIR)
     set(MULTI_VALUE_ARGS FALLBACK_PROGRAMS)
     cmake_parse_arguments(ARGS "${OPTIONAL_ARGS}" "${ONE_VALUE_ARGS}" "${MULTI_VALUE_ARGS}" ${ARGN})
 
@@ -35,7 +30,9 @@ function (find_host_tool NAME)
     endif ()
 
     # determine default path (check libexec directory if cross-compiling or target not present)
-    if ((NOT TARGET "${NAME}" OR CMAKE_CROSSCOMPILING) AND ARGS_LIBEXEC_DIR AND EXISTS "${ARGS_LIBEXEC_DIR}/${NAME}")
+    if ((NOT TARGET "${NAME}" OR CMAKE_CROSSCOMPILING)
+        AND ARGS_LIBEXEC_DIR
+        AND EXISTS "${ARGS_LIBEXEC_DIR}/${NAME}")
         set(DEFAULT_PATH "${ARGS_LIBEXEC_DIR}/${NAME}")
     else ()
         set(DEFAULT_PATH "${NAME}")
@@ -69,7 +66,7 @@ function (find_host_tool NAME)
                 if (${FALLBACK_UPPER}_BIN)
                     set(FOUND TRUE)
                     set(EXECUTABLE "${${FALLBACK_UPPER}_BIN}")
-                    break ()
+                    break()
                 endif ()
             endforeach ()
         endif ()
