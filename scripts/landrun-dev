@@ -215,6 +215,7 @@ args=(
 
     # General development environment
     --env BUILD_DIR
+    --env PROJECTS
     --env SOURCES
     --env EDITOR
     --env CRE
@@ -423,7 +424,11 @@ if [[ -S ${RUNTIME_DIR}/bus ]]; then
     )
 fi
 
-# Arch repo (read-only lookup, e.g. for package names)
+# Arch Linux packages and repo
+[[ $ARCH_PKGS_DIR ]] && args+=(
+    --rwx "$ARCH_PKGS_DIR"
+    --env ARCH_PKGS_DIR
+)
 [[ $PARENT_REPO_DIR ]] && args+=(
     --ro "$PARENT_REPO_DIR"
     --env PARENT_REPO_DIR
