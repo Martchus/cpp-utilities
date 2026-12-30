@@ -303,19 +303,21 @@ if (LOGGING_ENABLED)
 endif ()
 
 # determine whether the project is a header-only library
-if (SRC_FILES
-    OR GUI_SRC_FILES
-    OR WIDGETS_SRC_FILES
-    OR WIDGETS_UI_FILES
-    OR QML_SRC_FILES
-    OR RES_FILES)
-    set(META_HEADER_ONLY_LIB NO)
-else ()
-    set(META_HEADER_ONLY_LIB YES)
-    if ("${META_PROJECT_TYPE}" STREQUAL "application")
-        message(FATAL_ERROR "Project ${META_PROJECT_NAME} is supposed to be an application but has only header files.")
+if (NOT DEFINED META_HEADER_ONLY_LIB)
+    if (SRC_FILES
+        OR GUI_SRC_FILES
+        OR WIDGETS_SRC_FILES
+        OR WIDGETS_UI_FILES
+        OR QML_SRC_FILES
+        OR RES_FILES)
+        set(META_HEADER_ONLY_LIB NO)
+    else ()
+        set(META_HEADER_ONLY_LIB YES)
+        if ("${META_PROJECT_TYPE}" STREQUAL "application")
+            message(FATAL_ERROR "Project ${META_PROJECT_NAME} is supposed to be an application but has only header files.")
+        endif ()
+        message(STATUS "Project ${META_PROJECT_NAME} is header-only library.")
     endif ()
-    message(STATUS "Project ${META_PROJECT_NAME} is header-only library.")
 endif ()
 
 # ensure 3rdParty has been included to configure BUILD_SHARED_LIBS and STATIC_LINKAGE/STATIC_LIBRARY_LINKAGE
