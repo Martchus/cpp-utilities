@@ -4,9 +4,7 @@ cmake_minimum_required(VERSION 3.17.0 FATAL_ERROR)
 # does nothing if not building with mingw-w64
 
 if (NOT BASIC_PROJECT_CONFIG_DONE)
-    message(
-        FATAL_ERROR
-            "Before including the WindowsResources module, the LibraryConfig/ApplicationConfig module must be included.")
+    message(FATAL_ERROR "Before including the WindowsResources module, the BasicConfig module must be included.")
 endif ()
 
 option(WINDOWS_RESOURCES_ENABLED "controls whether Windows resources are enabled" ON)
