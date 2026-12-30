@@ -229,21 +229,8 @@ if (NOT META_DEVELOPER_ID)
 endif ()
 
 # provide variables for other projects built as part of the same subdirs project to access files from this project
-get_directory_property(HAS_PARENT PARENT_DIRECTORY)
-if (HAS_PARENT)
-    set(${META_PROJECT_VARNAME_UPPER}_SOURCE_DIR
-        "${CMAKE_CURRENT_SOURCE_DIR}"
-        PARENT_SCOPE)
-    set(${META_PROJECT_VARNAME_UPPER}_BINARY_DIR
-        "${CMAKE_CURRENT_BINARY_DIR}"
-        PARENT_SCOPE)
-    set(${META_PROJECT_NAME}_DIR
-        "${CMAKE_CURRENT_BINARY_DIR}"
-        PARENT_SCOPE)
-    set(RUNTIME_LIBRARY_PATH
-        "${CMAKE_CURRENT_BINARY_DIR}" ${RUNTIME_LIBRARY_PATH}
-        PARENT_SCOPE)
-endif ()
+include(ExportVariables)
+export_project_variables("${META_PROJECT_NAME}" "${META_PROJECT_VARNAME_UPPER}")
 
 # determine version
 set(META_APP_VERSION ${META_VERSION_MAJOR}.${META_VERSION_MINOR}.${META_VERSION_PATCH})
